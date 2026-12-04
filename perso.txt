@@ -2,3 +2,9 @@ npm
 npx
 
 function doit être appelé
+
+
+fetch(url)
+  .then(r => r.json())
+  .then(data => { ... utiliser data ... })
+  .catch(e => console.error(e));
