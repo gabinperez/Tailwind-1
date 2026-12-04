@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.3"></script>
+
+    <script>
+        function soumettre(event) {
+            if (event) event.preventDefault();
+            const nom = document.getElementById("nom").value;
+            const prenom = document.getElementById("prenom").value;
+            const email = document.getElementById("email").value;
+            const formation = document.getElementById("formation").value;
+            const modalite = document.querySelector("input[name='reponse']:checked").value;
+            console.log("Nom:", nom);
+            console.log("Prénom:", prenom);
+            console.log("Email:", email);
+            console.log("Formation:", formation);
+            console.log("Modalité:", modalite);
+
+        }
+    </script>
+
+</head>
+<body class="p-4">
+    <h1 class="text-2xl text-blue-900 mb-4 font-bold">Inscription à une formation</h1>
+    <form method="POST">
+        <label for="nom" class="block text-blue-900 font-bold">Nom</label>
+        <input type="text" class="input-custom" id="nom" name="nom">
+        
+        <label for="prenom" class="block mt-2 text-blue-900 font-bold">Prénom</label>
+        <input type="text" class="input-custom" id="prenom" name="prenom">  
+        
+        <label for="email" class="block mt-2 text-blue-900 font-bold">Email</label>
+        <input type="text" class="input-custom" id="email" name="email">  
+
+        <label for="formation" class="block mt-2 text-blue-900 font-bold">Formation</label>
+        <select class="border border-slate-700 w-full rounded-sm px-3 py-1
+                       focus:outline-2 focus:outline-offset-2 focus:outline-blue-700" id="formation" name="formation"> 
+            <option>Choisissez une formation</option>
+            <option value="HTML-CSS">HTML et CSS</option>
+            <option value="JS">Javascript</option>
+            <option value="TAIL">Tailwind CSS</option>
+        </select>
+        <fieldset class="border border-slate-700 w-full rounded-sm p-3 mt-2">
+             <legend class="text-blue-900 font-bold px-2">Modalité</legend>
+             <input class="mr-1 mb-2" type="radio" id="repdist" name="reponse" value="DIST" checked> <label for="repdist">A distance</label><br>
+             <input class="mr-1" type="radio" id="reppres" name="reponse" value="PRES"> <label for="reppres">En présentiel</label>
+
+        </fieldset>
+        <button onclick="soumettre(event)" class="w-full py-2 bg-blue-900 text-white text-lg rounded-md mt-2 font-bold" type="submit">S'inscrire
+        </button>
+    </form>
+</body>
+</html> 
